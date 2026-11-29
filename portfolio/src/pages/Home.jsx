@@ -44,20 +44,45 @@ function PortraitCard() {
   )
 }
 
+let hasPlayedHeroIntro = false
+
 export default function Home() {
   const containerRef = useRef(null)
   const nameTextRef = useRef(null)
   const cursorRef = useRef(null)
   const reducedMotion = prefersReducedMotion()
+  const skipTypewriter = reducedMotion || hasPlayedHeroIntro
   const introLines = profile.intro.split('\n').filter(Boolean)
 
   useLayoutEffect(() => {
     const cleanupScroll = observeScrollReveal(containerRef, '.reveal-item')
     const cleanupHero = runGsapContext(containerRef, (gsap) => {
       const fullName = profile.name
+      const tl = gsap.timeline()
+
+      if (skipTypewriter) {
+        hasPlayedHeroIntro = true
+        if (nameTextRef.current) {
+          nameTextRef.current.textContent = fullName
+        }
+
+        tl.from(
+          '.home-top-item, .home-portrait-item, .home-subtext-line, .home-cta-item',
+          {
+            opacity: 0,
+            y: 12,
+            duration: 0.34,
+            stagger: 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          },
+        )
+        return
+      }
+
+      hasPlayedHeroIntro = true
       const counter = { value: 0 }
       let lastCount = -1
-      const tl = gsap.timeline()
 
       if (nameTextRef.current) {
         nameTextRef.current.textContent = ''
@@ -139,7 +164,7 @@ export default function Home() {
       cleanupScroll()
       cleanupHero()
     }
-  }, [])
+  }, [skipTypewriter])
 
   return (
     <section
@@ -181,8 +206,10 @@ export default function Home() {
           >
             <span className="sr-only">{profile.name}</span>
             <span aria-hidden="true">
-              <span ref={nameTextRef}>{reducedMotion ? profile.name : ''}</span>
-              {!reducedMotion && (
+              <span ref={nameTextRef}>
+                {skipTypewriter ? profile.name : ''}
+              </span>
+              {!skipTypewriter && (
                 <span
                   ref={cursorRef}
                   className="ml-0.5 inline-block h-[0.88em] w-[3px] translate-y-[0.08em] animate-pulse rounded-full bg-accent"
