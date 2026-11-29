@@ -1,14 +1,20 @@
 import { useLayoutEffect, useRef } from 'react'
 import PageHeader from '../components/PageHeader'
-import { education, experience } from '../data/experience'
+import { education, experience, experienceOverview } from '../data/experience'
 import { observeScrollReveal } from '../utils/motion'
 
 function TimelineSection({ heading, items }) {
   return (
     <div>
-      <h2 className="reveal-item mb-4 font-mono text-xs font-medium uppercase tracking-wider text-muted">
-        {heading}
-      </h2>
+      <div className="reveal-item mb-4 flex items-center gap-3">
+        <span
+          className="h-5 w-1.5 rounded-full bg-accent"
+          aria-hidden="true"
+        />
+        <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-text">
+          {heading}
+        </h2>
+      </div>
 
       <div className="space-y-4 border-l border-border pl-5">
         {items.map((item) => (
@@ -53,7 +59,7 @@ export default function Experience() {
 
   return (
     <section ref={sectionRef}>
-      <PageHeader label="Background" title="Experience" />
+      <PageHeader title="Experience" description={experienceOverview} />
 
       <div className="space-y-10">
         <TimelineSection heading="Work & Experience" items={experience} />
