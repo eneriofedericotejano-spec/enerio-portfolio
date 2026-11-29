@@ -19,9 +19,14 @@ function SidebarContent({ onNavigate }) {
     <div className="flex h-full flex-col justify-between bg-surface p-5">
       <div>
         <div className="flex items-center gap-3 pb-6">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <NavIcon name="skills" className="h-4 w-4" />
-          </div>
+          <img
+            src="/lugu.png"
+            alt=""
+            width="36"
+            height="36"
+            decoding="async"
+            className="h-9 w-9 shrink-0 rounded-xl object-cover"
+          />
           <div className="min-w-0">
             <p className="font-display text-[13.5px] font-semibold leading-snug tracking-tight text-text">
               {profile.name}
@@ -96,9 +101,14 @@ export default function Sidebar() {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4 md:hidden">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-            <NavIcon name="skills" className="h-4 w-4" />
-          </div>
+          <img
+            src="/lugu.png"
+            alt=""
+            width="32"
+            height="32"
+            decoding="async"
+            className="h-8 w-8 shrink-0 rounded-lg object-cover"
+          />
           <span className="truncate font-display text-sm font-semibold tracking-tight text-text">
             {profile.name}
           </span>
