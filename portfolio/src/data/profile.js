@@ -56,9 +56,36 @@ export const profile = {
         "My goal is to land a role as a full-stack developer where I can keep growing alongside an experienced team. I want to be someone who can take a feature from start to finish: designing the interface the user sees, building the logic behind it, and connecting it to a database where the data lives. Right now my strength is on the frontend, and my next step is to build the same confidence on the backend by learning Node.js, Express, and PostgreSQL. Beyond the technical side, I want to learn how real teams work, including reading other people's code, collaborating on features, and receiving feedback. I see those experiences as the fastest way to grow into a better developer. I'm not just looking for a job title; I'm looking for a place where I can contribute to real products that people use, take responsibility for my work, and write code that is clean, readable, and easy for others to maintain. In the long run, I want to become a developer that a team can trust with bigger and more important parts of a product.",
     },
   ],
-  email: 'your.email@example.com',
+  contactOverview:
+    "Have a project in mind, a question about my work, or want to explore collaboration opportunities? Feel free to drop a message below, and I'll get back to you as soon as possible.",
+  email: 'enerio.federico.tejano@gmail.com',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/username' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/username' },
+    {
+      label: 'GitHub',
+      eyebrow: 'Source & Repos',
+      url: 'https://github.com/eneriofedericotejano-spec',
+    },
+    {
+      label: 'LinkedIn',
+      eyebrow: 'Professional',
+      url: 'https://www.linkedin.com/in/federico-enerio-397b1342b/',
+    },
+    {
+      label: 'Facebook',
+      eyebrow: 'Social Network',
+      url: 'https://www.facebook.com/federico.enerio.9',
+    },
   ],
+}
+
+export function getEmailComposeUrl(subject = '', body = '') {
+  if (!profile.email) return ''
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: profile.email,
+  })
+  if (subject) params.set('su', subject)
+  if (body) params.set('body', body)
+  return `https://mail.google.com/mail/?${params.toString()}`
 }
