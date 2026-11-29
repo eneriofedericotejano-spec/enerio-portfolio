@@ -50,6 +50,15 @@ export function NavIcon({ name, className = 'h-4 w-4' }) {
           <path d="M3 12h18" />
         </svg>
       )
+    case 'testimonials':
+      return (
+        <svg {...props}>
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <path d="M8 10h.01" />
+          <path d="M12 10h.01" />
+          <path d="M16 10h.01" />
+        </svg>
+      )
     case 'contact':
       return (
         <svg {...props}>
@@ -86,6 +95,19 @@ export function NavIcon({ name, className = 'h-4 w-4' }) {
           <path d="M8 8v.01" />
           <path d="M12 16v-5" />
           <path d="M16 16v-3a2 2 0 0 0-4 0" />
+        </svg>
+      )
+    case 'facebook':
+      return (
+        <svg {...props}>
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      )
+    case 'send':
+      return (
+        <svg {...props}>
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
         </svg>
       )
     case 'sun':
