@@ -17,6 +17,13 @@ export function runGsapContext(scopeRef, animate) {
   return () => ctx.revert()
 }
 
+function getScrollRoot(scope) {
+  const main = scope.closest('main')
+  if (!main || typeof window === 'undefined') return null
+  const { overflowY } = window.getComputedStyle(main)
+  return overflowY === 'auto' || overflowY === 'scroll' ? main : null
+}
+
 /**
  * Shared scroll-reveal animation used across all pages:
  * subtle upward slide + slight scale + opacity with GPU-only properties.
@@ -34,9 +41,9 @@ export function observeScrollReveal(scopeRef, selector = '.reveal-item') {
   const targets = Array.from(scope.querySelectorAll(selector))
   if (targets.length === 0) return () => {}
 
-  const scrollRoot = scope.closest('main')
+  const scrollRoot = getScrollRoot(scope)
   const ctx = gsap.context(() => {
-    gsap.set(targets, { opacity: 0, y: 16, scale: 0.985 })
+    gsap.set(targets, { opacity: 0, y: 14, scale: 0.985 })
   }, scopeRef)
 
   const observer = new IntersectionObserver(
@@ -55,8 +62,8 @@ export function observeScrollReveal(scopeRef, selector = '.reveal-item') {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.45,
-          stagger: 0.07,
+          duration: 0.4,
+          stagger: 0.06,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
         })
@@ -65,7 +72,7 @@ export function observeScrollReveal(scopeRef, selector = '.reveal-item') {
     {
       root: scrollRoot,
       threshold: 0.05,
-      rootMargin: '0px 0px -16px 0px',
+      rootMargin: '0px 0px -12px 0px',
     },
   )
 
