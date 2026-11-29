@@ -28,24 +28,28 @@ export default function Skills() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-2xs transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-accent/35 sm:p-8">
-            <ul className="grid grid-cols-3 gap-4 sm:grid-cols-4 sm:gap-5 lg:grid-cols-6">
+          <div className="rounded-2xl border border-border bg-surface p-4 shadow-2xs transition-[border-color] duration-300 ease-out hover:border-accent/35 sm:p-8">
+            <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-5 lg:grid-cols-6">
               {techStack.map((skill) => (
                 <li key={skill.name} className="flex justify-center">
                   <button
                     type="button"
                     aria-label={skill.name}
-                    className="group relative flex h-20 w-20 items-center justify-center rounded-2xl border border-transparent bg-bg/50 text-text transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-border hover:bg-bg hover:shadow-sm focus-visible:border-accent/50 focus-visible:outline-none sm:h-24 sm:w-24"
+                    className="group relative flex w-full flex-col items-center justify-center rounded-2xl border border-transparent bg-bg/50 px-2 py-3 text-text transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-border hover:bg-bg hover:shadow-sm focus-visible:border-accent/50 focus-visible:outline-none sm:h-24 sm:w-24 sm:p-0"
                   >
                     <SkillIcon
                       name={skill.icon}
-                      className="h-12 w-12 transition-transform duration-200 ease-out group-hover:scale-105 sm:h-14 sm:w-14"
+                      className="h-10 w-10 transition-transform duration-200 ease-out group-hover:scale-105 sm:h-14 sm:w-14"
                     />
 
-                    {/* Hover / Focus Tooltip */}
+                    <span className="mt-2 w-full truncate text-center text-[11px] font-medium text-muted sm:hidden">
+                      {skill.name}
+                    </span>
+
+                    {/* Hover / Focus Tooltip (Desktop/Tablet) */}
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute -top-10 left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-text px-2.5 py-1 font-mono text-xs font-medium text-bg opacity-0 shadow-md transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100"
+                      className="pointer-events-none absolute -top-10 left-1/2 z-20 hidden -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-text px-2.5 py-1 font-mono text-xs font-medium text-bg opacity-0 shadow-md transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 sm:block"
                     >
                       {skill.name}
                       <span
